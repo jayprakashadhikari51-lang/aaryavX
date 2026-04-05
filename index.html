@@ -6,6 +6,7 @@
 <title>Aaryav Note Flow</title>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
+  
 /* ══════════ RESET ══════════ */
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%;overflow:hidden}
@@ -274,6 +275,22 @@ body{font-family:'Poppins',sans-serif;background:var(--bg);color:var(--text);dis
 input[type=number]{-moz-appearance:textfield;appearance:textfield}
 input[type=number]::-webkit-inner-spin-button,
 input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+/* 📌 PIN BUTTON */
+.pin-btn {
+  cursor: pointer;
+  font-size: 14px;
+  margin-left: 6px;
+  opacity: 0.6;
+  transition: 0.2s;
+}
+
+.pin-btn:hover {
+  opacity: 1;
+}
+
+.pinned {
+  border-left: 3px solid gold;
+}
 
 /* ══════════ COLOR BUTTONS (organized) ══════════ */
 .clr-group{display:flex;align-items:center;gap:3px;flex-shrink:0}
@@ -543,6 +560,7 @@ body.fullpage-mode #sidebar{width:0;min-width:0}
     <div class="ws-sub">Click a mode to continue</div>
   </div>
 </div>
+  
 
 <!-- ════ SIDEBAR ════ -->
 <aside id="sidebar">
@@ -595,6 +613,9 @@ body.fullpage-mode #sidebar{width:0;min-width:0}
       </div>
     </div>
   </header>
+   <!-- 📌 PIN BUTTON -->
+  <span class="pin-btn" onclick="togglePin(this)">📌</span>
+</div>
 
   <!-- Theme popup -->
   <div id="theme-pop">
@@ -1375,6 +1396,21 @@ function bindAll(){
     dotH.style.background=this.value;
     applyWithSavedRange('hiliteColor',this.value);
   });
+ //-- To add pin and unpin 
+function togglePin(el) {
+  const chat = el.parentElement;
+  const list = chat.parentElement;
+
+  chat.classList.toggle("pinned");
+
+  if (chat.classList.contains("pinned")) {
+    list.prepend(chat); // move to top
+    el.textContent = "📍"; // pinned icon
+  } else {
+    list.appendChild(chat); // move back
+    el.textContent = "📌"; // unpinned icon
+  }
+}
 
   // No highlight button
   document.getElementById('p-no-hl').addEventListener('mousedown',e=>{
@@ -2161,3 +2197,4 @@ document.addEventListener('DOMContentLoaded',boot);
 </script>
 </body>
 </html>
+// pin and unpin
